@@ -27,9 +27,11 @@ steps:
 
 - script: |
     VERSION="$(Build.SourceBranchName)"
+     VERSION="${{ parameters.releaseTag }}"
+    if [ -z "$VERSION" ]; then VERSION="$(Build.SourceBranchName)"; fi
     VERSION="${VERSION#v}"
     if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-      echo "Tag must look like v1.2.3, got: $(Build.SourceBranchName)"
+      echo "Tag must look like v1.2.3, got: $VERSION"
       exit 1
     fi
     echo "Releasing version $VERSION"
